@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information including roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "medic", "admin"] },
+        "specialty": { "type": "string", "description": "Only for medics" }
+      },
+      "required": ["uid", "email", "role", "name"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Dental appointment booking.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "description": "UID of the client" },
+        "medicId": { "type": "string", "description": "UID of the medic" },
+        "serviceId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string" },
+        "status": { "type": "string", "enum": ["planned", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "medicId", "serviceId", "date", "time", "status"]
+    },
+    "Unavailability": {
+      "title": "Unavailability",
+      "description": "Time slots when a medic is unavailable.",
+      "type": "object",
+      "properties": {
+        "medicId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "required": ["medicId", "date", "time"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Dental services offered by the clinic.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title_ka": { "type": "string" },
+        "title_en": { "type": "string" },
+        "description_ka": { "type": "string" },
+        "description_en": { "type": "string" },
+        "longDescription_ka": { "type": "string" },
+        "longDescription_en": { "type": "string" },
+        "icon": { "type": "string" },
+        "benefits_ka": { "type": "array", "items": { "type": "string" } },
+        "benefits_en": { "type": "array", "items": { "type": "string" } },
+        "process": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "title_ka": { "type": "string" },
+              "title_en": { "type": "string" },
+              "desc_ka": { "type": "string" },
+              "desc_en": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["id", "title_ka", "title_en"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Clinic staff members.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name_ka": { "type": "string" },
+        "name_en": { "type": "string" },
+        "role_ka": { "type": "string" },
+        "role_en": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "department_ka": { "type": "string" },
+        "department_en": { "type": "string" },
+        "image": { "type": "string" },
+        "bio_ka": { "type": "string" },
+        "bio_en": { "type": "string" },
+        "specialties_ka": { "type": "array", "items": { "type": "string" } },
+        "specialties_en": { "type": "array", "items": { "type": "string" } },
+        "education_ka": { "type": "string" },
+        "education_en": { "type": "string" }
+      },
+      "required": ["id", "name_ka", "name_en"]
+    },
+    "SiteInfo": {
+      "title": "SiteInfo",
+      "description": "General website content and design settings.",
+      "type": "object",
+      "properties": {
+        "aboutText_ka": { "type": "string" },
+        "aboutText_en": { "type": "string" },
+        "heroImage": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "address_ka": { "type": "string" },
+        "address_en": { "type": "string" },
+        "pricingInfo_ka": { "type": "string" },
+        "pricingInfo_en": { "type": "string" },
+        "fontFamily": { "type": "string", "description": "Google Font name" },
+        "primaryColor": { "type": "string", "description": "Hex color code" },
+        "heroVideo": { "type": "string", "description": "URL to hero background video" }
+      }
+    },
+    "Vacancy": {
+      "title": "Vacancy",
+      "description": "Job openings at the clinic.",
+      "type": "object",
+      "properties": {
+        "title_ka": { "type": "string" },
+        "title_en": { "type": "string" },
+        "type": { "type": "string", "enum": ["Full-time", "Part-time", "Contract"] },
+        "description_ka": { "type": "string" },
+        "description_en": { "type": "string" },
+        "requirements_ka": { "type": "array", "items": { "type": "string" } },
+        "requirements_en": { "type": "array", "items": { "type": "string" } },
+        "responsibilities_ka": { "type": "array", "items": { "type": "string" } },
+        "responsibilities_en": { "type": "array", "items": { "type": "string" } },
+        "postedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title_ka", "title_en", "type"]
+    },
+    "PageContent": {
+      "title": "PageContent",
+      "description": "Dynamic content for specific pages.",
+      "type": "object",
+      "properties": {
+        "title_ka": { "type": "string" },
+        "title_en": { "type": "string" },
+        "subtitle_ka": { "type": "string" },
+        "subtitle_en": { "type": "string" },
+        "description_ka": { "type": "string" },
+        "description_en": { "type": "string" },
+        "heroImage": { "type": "string" },
+        "heroVideo": { "type": "string" },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title_ka": { "type": "string" },
+              "title_en": { "type": "string" },
+              "content_ka": { "type": "string" },
+              "content_en": { "type": "string" },
+              "image": { "type": "string" },
+              "layout": { "type": "string", "enum": ["left", "right", "center"] }
+            }
+          }
+        }
+      }
+    },
+    "PricingPlan": {
+      "title": "Pricing Plan",
+      "description": "A pricing plan for dental services.",
+      "type": "object",
+      "properties": {
+        "name_ka": { "type": "string" },
+        "name_en": { "type": "string" },
+        "price": { "type": "string" },
+        "description_ka": { "type": "string" },
+        "description_en": { "type": "string" },
+        "features_ka": { "type": "array", "items": { "type": "string" } },
+        "features_en": { "type": "array", "items": { "type": "string" } },
+        "cta_ka": { "type": "string" },
+        "cta_en": { "type": "string" },
+        "popular": { "type": "boolean" },
+        "order": { "type": "integer" }
+      },
+      "required": ["name_ka", "name_en", "price"]
+    },
+    "PatientRecord": {
+      "title": "Patient Record",
+      "description": "Medical history and treatment notes for a patient.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "medicId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "diagnosis_ka": { "type": "string" },
+        "diagnosis_en": { "type": "string" },
+        "treatment_ka": { "type": "string" },
+        "treatment_en": { "type": "string" },
+        "notes_ka": { "type": "string" },
+        "notes_en": { "type": "string" },
+        "prescriptions_ka": { "type": "array", "items": { "type": "string" } },
+        "prescriptions_en": { "type": "array", "items": { "type": "string" } },
+        "toothStatuses": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "required": ["clientId", "medicId", "date"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A message sent between a medic and a client.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "attachments": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "read": { "type": "boolean" },
+        "type": { "type": "string", "enum": ["result", "general", "follow-up"] }
+      },
+      "required": ["senderId", "receiverId", "body", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Appointment bookings"
+    },
+    "/unavailability/{unavailabilityId}": {
+      "schema": "Unavailability",
+      "description": "Medic unavailability slots"
+    },
+    "/services/{serviceId}": {
+      "schema": "Service",
+      "description": "Clinic services"
+    },
+    "/team/{memberId}": {
+      "schema": "TeamMember",
+      "description": "Clinic team members"
+    },
+    "/siteInfo/{infoId}": {
+      "schema": "SiteInfo",
+      "description": "Website content"
+    },
+    "/vacancies/{vacancyId}": {
+      "schema": "Vacancy",
+      "description": "Job vacancies"
+    },
+    "/pricing_plans/{planId}": {
+      "schema": "PricingPlan",
+      "description": "Pricing plans"
+    },
+    "/pages/{pageId}": {
+      "schema": "PageContent",
+      "description": "Page-specific content"
+    },
+    "/patient_records/{recordId}": {
+      "schema": "PatientRecord",
+      "description": "Patient medical records"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages between medics and clients"
+    }
+  }
+}

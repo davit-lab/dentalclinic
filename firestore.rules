@@ -1,0 +1,45 @@
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // დამხმარე ფუნქციები
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "academy@codezero.ge" ||
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
+    }
+
+    // წესები მომხმარებლებისთვის
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+    }
+
+    // ჯავშნების წესები - მოხსნილია მკაცრი ID-ს მოთხოვნა დროებით, რომ აირიდო შეცდომა
+    match /bookings/{bookingId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.clientId == request.auth.uid;
+      allow update: if isAdmin() || (isAuthenticated() && resource.data.clientId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // სხვა კოლექციები (მხოლოდ წაკითხვა ყველასთვის, წერა ადმინს)
+    match /{path=**}/services/{serviceId} { allow read: if true; allow write: if isAdmin(); }
+    match /{path=**}/team/{memberId} { allow read: if true; allow write: if isAdmin(); }
+    match /{path=**}/siteInfo/{infoId} { allow read: if true; allow write: if isAdmin(); }
+    
+    // შეტყობინებები
+    match /messages/{messageId} {
+      allow read: if isAuthenticated() && (request.auth.uid == resource.data.receiverId || request.auth.uid == resource.data.senderId || isAdmin());
+      allow create: if isAuthenticated();
+    }
+  }
+}
